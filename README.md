@@ -10,11 +10,11 @@ Five projects covering the main questions a consumer-lending fintech asks about 
 
 | # | Project | Question | Method | Data (real) |
 |---|---|---|---|---|
-| 1 | `m1_pd_model` | Who will not repay? | Monotonic gradient boosting, calibration, SHAP reason codes, swap-set analysis | Lending Club, 714k loans (from a 2.26M-loan book) |
+| 1 | `m1_pd_model` | Who will not repay? | Monotonic gradient boosting, isotonic calibration (mapping raw scores to real default rates), SHAP reason codes, swap-set analysis | Lending Club, 714k loans (from a 2.26M-loan book) |
 | 2 | `m2_lifetime_ecl` | How much to reserve today? | Multi-state monthly hazard model with competing risks (default vs early payoff), CECL and IFRS 9 views | 306k loans, 2.8M loan-months to train |
-| 3 | `m3_lgd` | How much do we lose when a loan defaults? | Two-stage (hurdle) model vs simple benchmarks, vintage-based downturn LGD | 71k charged-off loans |
+| 3 | `m3_lgd` | How much do we lose when a loan defaults? | Two-stage hurdle model (predicting whether any recovery happens, then how much) vs simple benchmarks, vintage downturn LGD | 71k charged-off loans |
 | 4 | `m4_alt_data` | Which data is worth paying for? | Incremental model value by data layer, thin-file analysis, profit after data cost | Home Credit: 307k applications plus 17M rows of bureau, repayment and prior-loan data |
-| 5 | `m5_portfolio_capital` | How bad can a bad year get, and are we paid for the risk? | Single-factor (Vasicek) Monte Carlo, stress tests, risk-based pricing check | 162k-loan, $2.0B book |
+| 5 | `m5_portfolio_capital` | How bad can a bad year get, and are we paid for the risk? | Single-factor Vasicek Monte Carlo (one shared economy shock shifting all defaults together), stress tests, risk-based pricing check | 162k-loan, $2.0B book |
 
 ## Headline charts
 
@@ -36,7 +36,7 @@ Five projects covering the main questions a consumer-lending fintech asks about 
 - Fairness screen: the application-only model approves 55% of the lowest-income quartile versus 66% under the existing grade, and 89% of the highest quartile versus 78%. That is a disparity to review before launch. The data has no protected attributes, so this is a screen, not a fair-lending test.
 - Scores drift: accuracy slipped from AUC 0.70 (early 2012 loans) to about 0.67 (2015 loans) as default rates rose from 15% to 17.5%. Predicted rates ran about 6% below actual on the test set, so the model needs periodic recalibration.
 
-**How it works.** Target: charged off within 36 months of issue, on loans issued 2012-01 to 2015-09 (all seasoned). Time-based split (train 2012 to mid-2014, validate late 2014, test 2015). The lender's price (grade, rate, installment) is excluded as a feature because pricing is an output of risk. Four models: logistic regression, free XGBoost, XGBoost with monotonic constraints (loses only about 0.005 Gini versus unconstrained), and an overlay model that adds the lender's price. Isotonic calibration fitted on validation data. SHAP contributions give per-applicant reason codes. PSI is 0.01 for the score and under 0.06 for the main inputs.
+**How it works.** Target: charged off within 36 months of issue, on loans issued 2012-01 to 2015-09 (all seasoned). Time-based split (train 2012 to mid-2014, validate late 2014, test 2015). The lender's price (grade, rate, installment) is excluded as a feature because pricing is an output of risk. Four models: logistic regression, free XGBoost, XGBoost with monotonic constraints (a rule forcing higher debt to mean higher risk, losing only about 0.005 Gini versus unconstrained), and an overlay model that adds the lender's price. **Isotonic calibration** (a step-function adjustment that maps raw scores onto actual default percentages) is fitted on validation data. SHAP contributions give per-applicant reason codes. PSI (Population Stability Index, drift under 0.10 = stable) is 0.01 for the score and under 0.06 for the main inputs.
 
 ---
 ## 2. Lifetime default and expected credit loss (how much to reserve)
@@ -82,7 +82,7 @@ Five projects covering the main questions a consumer-lending fintech asks about 
 - Stress tests: a mild recession (defaults 25% higher) moves expected loss to $164.8M (8.1% of balance); a severe one (defaults 60% higher and worst-vintage LGD) moves it to **$217.1M (10.6%)**, with a 1-in-1,000 loss of $279M (13.6%).
 - Pricing check, after assumed funding, operating and capital costs: the book earned about **$11.9M (0.6% of originations)**, with grades B and C carrying the profit. Grade A and grade E were slightly negative under these assumptions, so those are the first rates to review. Grades F and G are too small (2,000 and 180 loans) to read much into.
 
-**How it works.** Default probability by grade comes from 2012-2013 originations. Asset correlation is backed out from how much default rates vary across vintage quarters (method of moments, solved against the Vasicek variance formula), after removing sampling noise. Losses are simulated with a one-factor Gaussian copula: each year draws an "economy" shock, which shifts every grade's default probability together. Exposure at default (58% of the loan amount) and LGD (0.89) come from the 2012-2013 charge-offs. Pricing uses collected interest and fees, realized losses, an assumed 4% funding cost, 2% operating cost, a 12% cost of equity on simulated capital.
+**How it works.** Default probability by grade comes from 2012-2013 originations. Asset correlation is backed out from how much default rates vary across vintage quarters (method of moments, solved against the **Vasicek** single-factor variance formula), after removing sampling noise. Losses are simulated with a **one-factor Gaussian copula** (a shared-shock model where each simulated year draws one common "economy" factor that pushes every loan grade's default probability up or down together). Exposure at default (58% of the loan amount) and LGD (0.89) come from the 2012-2013 charge-offs. Pricing uses collected interest and fees, realized losses, an assumed 4% funding cost, 2% operating cost, a 12% cost of equity on simulated capital.
 
 ---
 ## What ties these together
