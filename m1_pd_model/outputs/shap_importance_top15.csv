@@ -1,0 +1,16 @@
+,mean_abs_shap
+fico,0.268
+term,0.2094
+loan_to_income,0.1692
+inq_last_6mths,0.146
+annual_inc,0.1381
+open_acc,0.1131
+dti,0.1126
+revol_bal,0.102
+purpose_credit_card,0.0816
+loan_amnt,0.0691
+credit_hist_months,0.0645
+bc_util,0.0611
+home_ownership_RENT,0.0578
+mths_since_last_delinq,0.0523
+revol_util,0.0488

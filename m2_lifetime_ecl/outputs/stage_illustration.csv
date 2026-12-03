@@ -1,0 +1,4 @@
+stage,loans,avg_lifetime_PD,actual_default,ecl_12m,ecl_life
+Stage 1 (low risk: reserve 12m),97542,0.0752,0.0866,18498544.5104,44150107.3282
+Stage 2 (elevated: reserve lifetime),48771,0.1675,0.1886,20642192.5226,44826337.2145
+Stage 2+ (highest 10%: reserve lifetime),16257,0.2806,0.2873,14128807.0703,27917614.2807

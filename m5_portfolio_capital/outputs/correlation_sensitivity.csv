@@ -1,0 +1,5 @@
+asset_correlation,label,expected_loss_$M,loss_99_9_$M,capital_pct_of_balance_99_9
+0.004,estimated from 2012-13 vintages,131.829,178.191,2.266
+0.01,0.01,131.837,206.786,3.663
+0.03,"0.03 (typical retail regulatory range, low end)",131.85,273.885,6.942
+0.08,0.08 (mid retail regulatory range),131.862,394.77,12.85

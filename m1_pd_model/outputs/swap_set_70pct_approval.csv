@@ -1,0 +1,8 @@
+group,loans,bad_rate
+Approved by both,179343,0.1121
+"Swap-in: new model approves, incumbent declines",33718,0.2354
+"Swap-out: incumbent approves, new model declines",29690,0.2179
+Declined by both,47840,0.3402
+Overlay model D: all approved (same 70% approval),205211,0.1209
+ALL approved - new model,213061,0.1316
+ALL approved - incumbent,209033,0.1271

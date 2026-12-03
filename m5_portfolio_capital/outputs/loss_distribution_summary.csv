@@ -1,0 +1,3 @@
+,expected_loss,VaR_99,VaR_99_9,unexpected_loss_99_9,capital_pct_of_balance_99_9
+with_correlation (realistic),131829194.75,165672195.59,178190549.46,46361354.71,2.27
+independent_defaults (naive),131812059.05,133779438.21,134422165.32,2610106.27,0.13

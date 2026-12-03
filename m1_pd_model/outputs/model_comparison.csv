@@ -1,0 +1,6 @@
+model,AUC_test,Gini_test,KS_test,AUC_train,Brier_calibrated,calibration_error_ECE,pred_vs_actual_bad_rate
+A Logistic regression,0.6642,0.3284,0.2377,0.6602,0.1374,0.01,0.9426
+B XGBoost (free),0.677,0.3541,0.2549,0.7018,0.1361,0.01,0.9427
+C XGBoost (monotonic),0.6748,0.3495,0.2532,0.689,0.1364,0.01,0.9427
+D Overlay: monotonic XGBoost + lender price,0.6966,0.3932,0.2888,0.6898,0.1344,0.0177,0.8985
+"Lender's own grade+rate (incumbent, uses price)",0.6838,0.3677,0.2654,,,,

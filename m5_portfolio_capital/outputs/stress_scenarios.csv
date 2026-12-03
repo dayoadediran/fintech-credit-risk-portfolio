@@ -1,0 +1,5 @@
+scenario,expected_loss_$M,loss_99_9_$M,expected_loss_pct_balance,loss_99_9_pct_balance
+Base (calibrated on 2012-13),131.829,178.191,6.443,8.709
+Mild recession: defaults x1.25,164.784,217.823,8.054,10.646
+Severe recession: defaults x1.6 and worst-vintage LGD (0.92),217.069,279.109,10.609,13.641
+2014 reality check: defaults x1.15,151.602,202.111,7.41,9.878

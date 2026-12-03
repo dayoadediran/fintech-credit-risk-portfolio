@@ -1,0 +1,5 @@
+income_band,applicants,approval_rate_new,approval_rate_incumbent,bad_rate
+Q1 lowest,73851,0.5504,0.655,0.2092
+Q2,77238,0.7055,0.7035,0.187
+Q3,67239,0.7991,0.7413,0.1649
+Q4 highest,72263,0.8884,0.7816,0.1357

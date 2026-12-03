@@ -1,0 +1,5 @@
+segment,test_applicants,AUC_S1,AUC_S3,AUC_gain
+Has own repayment history,97160,0.759,0.7734,0.0144
+No prior history with us (new to us),5344,0.7759,0.7922,0.0163
+No bureau history,14696,0.7395,0.7627,0.0232
+Has bureau history,87808,0.7626,0.7757,0.0131

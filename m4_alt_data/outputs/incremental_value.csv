@@ -1,0 +1,5 @@
+feature_set,n_features,AUC_test,Gini_test,KS_test,Gini_gain_vs_previous
+S0 application form only,22,0.7003,0.4006,0.2972,
+S1 + external scores,25,0.7604,0.5207,0.3894,0.1202
+S2 + bureau tradelines,39,0.7652,0.5303,0.3963,0.0096
+S3 + own repayment & prior-loan history,58,0.7748,0.5496,0.4138,0.0193

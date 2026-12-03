@@ -1,0 +1,5 @@
+model,RMSE,R2,rank_corr,avg_pred_LGD,actual_LGD_EAD_weighted
+A Grade average,0.1159,-0.0019,0.0677,0.8874,0.8886
+B Linear regression,0.1164,-0.0101,-0.013,0.8912,0.8886
+C Single gradient boosting,0.1167,-0.0164,0.0094,0.8879,0.8886
+D Two-stage (hurdle),0.1166,-0.0147,0.0112,0.8878,0.8886

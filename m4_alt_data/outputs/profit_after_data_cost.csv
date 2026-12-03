@@ -1,0 +1,5 @@
+feature_set,approved_bad_rate,gross_profit_per_applicant,assumed_data_cost_per_applicant,net_profit_per_applicant,net_gain_vs_previous
+S0 application form only,0.056,40249.364,0.0,40249.364,
+S1 + external scores,0.047,42876.154,1.0,42875.154,2625.791
+S2 + bureau tradelines,0.046,42938.927,3.0,42935.927,60.773
+S3 + own repayment & prior-loan history,0.045,43422.26,3.3,43418.96,483.033

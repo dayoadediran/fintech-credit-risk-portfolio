@@ -1,0 +1,6 @@
+,value
+realized_loss_2014,133432138.72
+model_expected_loss,131829194.748
+realized_vs_expected,1.012
+realized_percentile_in_simulation,56.104
+realized_percentile_independent_model,97.232
