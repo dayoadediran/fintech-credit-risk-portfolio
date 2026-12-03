@@ -1,0 +1,9 @@
+# Tested with Python 3.13. Minimum versions are conservative.
+duckdb>=1.0
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+xgboost>=2.0
+scipy>=1.11
+matplotlib>=3.8
+pyarrow>=15.0

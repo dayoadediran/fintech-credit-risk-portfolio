@@ -1,5 +1,7 @@
 # Fintech Credit Risk Portfolio
 
+_Python | SQL | XGBoost | Survival and hazard models | Monte Carlo | MIT license_
+
 Five projects covering the main questions a consumer-lending fintech asks about credit risk: who to approve, how much to reserve, how much we lose when borrowers default, which data is worth paying for, and how much capital protects us in a bad year. Each project uses real public data in the millions of rows and an advanced method, and each is explained at three levels so you can read as deep as you need.
 
 **How to read this:** every project has a *30-second version* (anyone), a *what it means for the business* section (product, finance, risk leaders), and a *how it works* section (analysts and modelers). Code, tables and charts are in each folder.
@@ -13,6 +15,15 @@ Five projects covering the main questions a consumer-lending fintech asks about 
 | 3 | `m3_lgd` | How much do we lose when a loan defaults? | Two-stage (hurdle) model vs simple benchmarks, vintage-based downturn LGD | 71k charged-off loans |
 | 4 | `m4_alt_data` | Which data is worth paying for? | Incremental model value by data layer, thin-file analysis, profit after data cost | Home Credit: 307k applications plus 17M rows of bureau, repayment and prior-loan data |
 | 5 | `m5_portfolio_capital` | How bad can a bad year get, and are we paid for the risk? | Single-factor (Vasicek) Monte Carlo, stress tests, risk-based pricing check | 162k-loan, $2.0B book |
+
+## Headline charts
+
+<p align="center"><img src="m1_pd_model/outputs/pd_model.png" alt="Probability of default: calibration, drivers, swap-set" width="760"></p>
+<p align="center"><img src="m2_lifetime_ecl/outputs/lifetime_ecl.png" alt="Lifetime default and expected credit loss" width="760"></p>
+<p align="center"><img src="m3_lgd/outputs/lgd.png" alt="Loss given default" width="760"></p>
+<p align="center"><img src="m4_alt_data/outputs/alt_data.png" alt="Value of each data layer" width="760"></p>
+<p align="center"><img src="m5_portfolio_capital/outputs/portfolio_capital.png" alt="Portfolio loss distribution and pricing" width="760"></p>
+
 
 ---
 ## 1. Probability of default (who will not repay)
@@ -106,3 +117,6 @@ python m4_alt_data/alt_data_value.py
 python m5_portfolio_capital/portfolio_capital.py
 ```
 Raw data is not committed. Home Credit amounts are in local currency units.
+
+## License
+MIT. See the LICENSE file. Data sources keep their own licenses.
